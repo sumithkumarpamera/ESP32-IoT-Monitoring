@@ -1,0 +1,114 @@
+
+{
+  "version": 1,
+  "author": "ESP32 IoT Monitoring Project",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 0,
+      "left": 250,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 120,
+      "left": 350,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 170,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 120,
+      "left": 500,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 170,
+      "left": 450,
+      "attrs": {
+        "value": "220"
+      }
+    }
+    ,{
+        "type": "wokwi-pushbutton",
+        "id": "button1",
+        "top": 120,
+        "left": 620,
+       "attrs": {
+        "color": "blue",
+        "xray": "1"
+      }
+    },  
+
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -100,
+      "left": 200,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+  "type": "board-ssd1306",
+  "id": "oled1",
+  "top": 300,
+  "left": 100,
+  "attrs": {
+  "i2cAddress": "0x3c"
+  }
+}
+
+
+    
+  ],
+  "connections": [
+    ["esp:3V3", "dht:VCC", "red"],
+    ["esp:D4", "dht:SDA", "green"],
+    ["esp:GND.1", "dht:GND", "black"],
+
+    ["esp:D2", "r1:1", "green"],
+    ["r1:2", "led1:A", "green"],
+    ["led1:C", "esp:GND.1", "black"],
+
+    ["esp:D5", "r2:1", "green"],
+    ["r2:2", "led2:A", "green"],
+    ["led2:C", "esp:GND.1", "black"],
+    ["esp:D18", "button1:1.l", "green"],
+    ["esp:GND.1", "button1:2.l", "black"],
+    ["pot1:VCC", "esp:3V3", "red"],
+    ["pot1:GND", "esp:GND.1", "black"],
+    ["pot1:SIG", "esp:34", "green"],
+
+    ["esp:GND.1", "oled1:GND", "black"],
+    ["esp:3V3", "oled1:VCC", "red"],
+    ["oled1:SCL", "esp:D22", "green"],
+    ["oled1:SDA", "esp:D21", "green"]
+  ],
+  "dependencies": {}
+}
